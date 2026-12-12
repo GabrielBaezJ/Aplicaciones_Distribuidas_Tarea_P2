@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Inicio · Acceso Seguro{% endblock %}
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Identidad digital · Keycloak</p>
+    <h1>Una aplicación, dos niveles de acceso.</h1>
+    <p class="lead">
+      Inicia sesión para consultar el área privada. La sección de administración
+      requiere además el rol <code>admin</code>.
+    </p>
+    {% if current_user %}
+      <div class="card">
+        <p>Sesión iniciada como <strong>{{ current_user.name }}</strong>.</p>
+        <p class="muted">Roles: {{ current_user.roles | join(", ") or "ninguno" }}</p>
+        <a class="button" href="{{ url_for('private_area') }}">Ir al área privada</a>
+      </div>
+    {% else %}
+      <a class="button" href="{{ url_for('login') }}">Iniciar sesión con Keycloak</a>
+      <p class="muted">La autenticación se realiza en el servidor Keycloak local.</p>
+    {% endif %}
+  </section>
+  <section class="grid">
+    <article class="card">
+      <span class="number">01</span>
+      <h2>Autenticación</h2>
+      <p>Inicio y cierre de sesión mediante OpenID Connect y PKCE.</p>
+    </article>
+    <article class="card">
+      <span class="number">02</span>
+      <h2>Autorización</h2>
+      <p>Acceso privado para usuarios autenticados y control por rol.</p>
+    </article>
+    <article class="card">
+      <span class="number">03</span>
+      <h2>Docker</h2>
+      <p>Flask, Keycloak y Redis se ejecutan como servicios aislados.</p>
+    </article>
+  </section>
+{% endblock %}

@@ -1,0 +1,104 @@
+{
+  "realm": "curso",
+  "enabled": true,
+  "displayName": "Demo de autenticación",
+  "loginWithEmailAllowed": true,
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Usuario autenticado de la aplicación"
+      },
+      {
+        "name": "admin",
+        "description": "Administrador de la aplicación"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "flask-demo",
+      "name": "Aplicación Flask de demostración",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5000/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:5000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5000/auth/logout/callback"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm roles in ID token",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "estudiante",
+      "enabled": true,
+      "email": "estudiante@example.test",
+      "emailVerified": true,
+      "firstName": "Estudiante",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "EstudianteDemo2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "username": "administrador",
+      "enabled": true,
+      "email": "administrador@example.test",
+      "emailVerified": true,
+      "firstName": "Administrador",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "AdministradorDemo2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user",
+        "admin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Administración · Acceso Seguro{% endblock %}
+{% block content %}
+  <section class="hero compact">
+    <p class="eyebrow">Rol requerido: admin</p>
+    <h1>Panel de administración</h1>
+    <p class="lead">El servidor comprobó el rol antes de mostrar esta página.</p>
+    <div class="card success-card">
+      <p>Acceso administrativo concedido a <strong>{{ current_user.username }}</strong>.</p>
+      <p class="muted">Un usuario autenticado sin el rol <code>admin</code> recibe un error 403.</p>
+    </div>
+  </section>
+{% endblock %}

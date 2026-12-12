@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Área privada · Acceso Seguro{% endblock %}
+{% block content %}
+  <section class="hero compact">
+    <p class="eyebrow">Acceso concedido</p>
+    <h1>Área privada</h1>
+    <p class="lead">Esta página solo se muestra después de iniciar sesión.</p>
+    <div class="card">
+      <p><strong>Usuario:</strong> {{ current_user.name }}</p>
+      <p><strong>Nombre de usuario:</strong> {{ current_user.username }}</p>
+      <p><strong>Correo:</strong> {{ current_user.email or "No indicado" }}</p>
+      <p><strong>Roles:</strong> {{ current_user.roles | join(", ") or "ninguno" }}</p>
+    </div>
+    {% if "admin" in current_user.roles %}
+      <a class="button secondary" href="{{ url_for('administration') }}">Abrir administración</a>
+    {% else %}
+      <p class="muted">La administración requiere el rol <code>admin</code>.</p>
+    {% endif %}
+  </section>
+{% endblock %}

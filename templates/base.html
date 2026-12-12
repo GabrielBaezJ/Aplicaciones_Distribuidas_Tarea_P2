@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Acceso Seguro{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">Acceso Seguro</a>
+    <nav aria-label="Navegación principal">
+      <a href="{{ url_for('home') }}">Inicio</a>
+      {% if current_user %}
+        <a href="{{ url_for('private_area') }}">Área privada</a>
+        {% if "admin" in current_user.roles %}
+          <a href="{{ url_for('administration') }}">Administración</a>
+        {% endif %}
+        <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="nav-button" type="submit">Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="notice {{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Demostración académica de inicio de sesión con Keycloak y OpenID Connect.</footer>
+</body>
+</html>
